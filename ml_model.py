@@ -1,19 +1,17 @@
-# Knowledge Map AI - Simple Decision Tree
+# Knowledge Map AI - KNN Algorithm
 
-# Training data
 training_data = [
-    (2, "Needs Improvement"),
-    (4, "Needs Improvement"),
-    (5, "Needs Improvement"),
-    (6, "Needs Improvement"),
-    (7, "Strong"),
-    (8, "Strong"),
-    (9, "Strong"),
-    (10, "Strong")
+    (20, "Needs Improvement"),
+    (40, "Needs Improvement"),
+    (50, "Needs Improvement"),
+    (60, "Needs Improvement"),
+    (70, "Strong"),
+    (80, "Strong"),
+    (90, "Strong"),
+    (100, "Strong")
 ]
 
 
-# Predict student performance
 def predict_topic(correct, total):
 
     if total == 0:
@@ -21,7 +19,23 @@ def predict_topic(correct, total):
 
     percentage = (correct / total) * 100
 
-    if percentage >= 70:
+    distances = []
+
+    for score, label in training_data:
+        distance = abs(percentage - score)
+        distances.append((distance, label))
+
+    distances.sort(key=lambda item: item[0])
+
+    nearest = distances[:3]
+
+    strong = 0
+
+    for distance, label in nearest:
+        if label == "Strong":
+            strong += 1
+
+    if strong >= 2:
         return "Strong"
     else:
         return "Needs Improvement"
