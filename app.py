@@ -370,10 +370,7 @@ elif page == "Final Practice Test":
                 correct = topic_results[topic]["correct"]
                 total = topic_results[topic]["total"]
 
-                if correct / total >= 0.7:
-                    topic_results[topic] = "Strong"
-                else:
-                    topic_results[topic] = "Needs Improvement"
+                topic_results[topic] = predict_topic(correct, total)
 
             total_questions = len(questions)
             percentage = (score / total_questions) * 100
