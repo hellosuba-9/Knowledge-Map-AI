@@ -47,10 +47,6 @@ Current Classification Method
 
 The current version uses a Python-based rule to classify topic performance using a 70% threshold.
 
-How to Run the Project
-
-pip install -r requirements.txt
-python -m streamlit run app.py
 
 Future Enhancements
 
